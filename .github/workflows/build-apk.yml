@@ -1,3 +1,4 @@
+
 name: Build Tyr Studio APK
 
 on:
@@ -26,20 +27,28 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Install Android SDK 34 platform and build-tools
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - name: Ensure Android project files exist
         run: |
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org com.tyrstudio --project-name tyr_studio .
           fi
+
+      - name: Set compileSdk and targetSdk to 34
+        run: |
           if [ -f "android/app/build.gradle" ]; then
-            sed -i 's/compileSdk[ =].*/compileSdk = 35/' android/app/build.gradle
-            sed -i 's/targetSdk[ =].*/targetSdk = 35/' android/app/build.gradle
-            sed -i 's/compileSdkVersion .*/compileSdkVersion 35/' android/app/build.gradle
-            sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
+            sed -i 's/compileSdk[ =].*/compileSdk = 34/' android/app/build.gradle
+            sed -i 's/targetSdk[ =].*/targetSdk = 34/' android/app/build.gradle
+            sed -i 's/compileSdkVersion .*/compileSdkVersion 34/' android/app/build.gradle
+            sed -i 's/targetSdkVersion .*/targetSdkVersion 34/' android/app/build.gradle
           fi
           if [ -f "android/app/build.gradle.kts" ]; then
-            sed -i 's/compileSdk = .*/compileSdk = 35/' android/app/build.gradle.kts
-            sed -i 's/targetSdk = .*/targetSdk = 35/' android/app/build.gradle.kts
+            sed -i 's/compileSdk = .*/compileSdk = 34/' android/app/build.gradle.kts
+            sed -i 's/targetSdk = .*/targetSdk = 34/' android/app/build.gradle.kts
           fi
 
       - name: Install dependencies
